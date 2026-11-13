@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petre Nicușor · Especialista en IA aplicada</title>
+<meta name="description" content="Agentes de IA, automatizaciones y apps con LLMs, de la idea a producción. Proyectos, método y trayectoria de Petre Nicușor.">
+<link rel="canonical" href="https://criistii7.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://criistii7.github.io/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Petre Nicușor · Especialista en IA aplicada">
+<meta property="og:description" content="Agentes de IA, automatizaciones y apps con LLMs, de la idea a producción.">
+<meta property="og:image" content="https://criistii7.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Petre Nicușor, especialista en IA aplicada, trabajando con su portátil">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0c'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23FFB21A'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="preload" href="fonts/montserrat.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face { font-family: "Montserrat"; src: url("fonts/montserrat.woff") format("woff"); font-weight: 100 900; font-display: swap; }
+:root {
+  --ink:#0b0b0c; --ink-2:#121214; --ink-3:#1a1a1d; --paper:#F4F1EA; --paper-2:rgba(244,241,234,.74);
+  --paper-3:rgba(244,241,234,.52); --line:rgba(244,241,234,.11); --line-2:rgba(244,241,234,.2);
+  --amber:#FFB21A; --amber-2:rgba(255,178,26,.13); --amber-3:rgba(255,178,26,.35);
+  --r:18px; --max:1160px; --pad:clamp(20px, 4vw, 40px);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { margin: 0; background: var(--ink); color: var(--paper); font-family: "Montserrat", system-ui, sans-serif;
+       font-size: 16.5px; line-height: 1.62; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(var(--max), 100% - 2 * var(--pad)); margin-inline: auto; }
+p { margin: 0; text-wrap: pretty; }
+h1, h2, h3 { margin: 0; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+
+/* fondo de marca: resplandor cálido + puntos */
+.fondo { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+         background: radial-gradient(ellipse 70% 50% at 70% 8%, #1f1d19 0%, rgba(11,11,12,0) 70%), var(--ink); }
+.fondo::after { content: ""; position: absolute; inset: 0;
+         background-image: radial-gradient(rgba(244,241,234,.06) 1.2px, transparent 1.5px); background-size: 34px 34px;
+         -webkit-mask-image: radial-gradient(ellipse 80% 60% at 60% 20%, #000 10%, transparent 75%);
+                 mask-image: radial-gradient(ellipse 80% 60% at 60% 20%, #000 10%, transparent 75%); }
+
+/* navegación */
+.nav { position: sticky; top: 0; z-index: 10; backdrop-filter: saturate(140%) blur(10px);
+       background: rgba(11,11,12,.72); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 20px; }
+.marca { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; letter-spacing: -.01em; }
+.marca i { width: 9px; height: 9px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 5px var(--amber-2); }
+.nav ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; font-size: 14.5px; font-weight: 500; }
+.nav ul a { text-decoration: none; color: var(--paper-2); }
+.nav ul a:hover { color: var(--paper); }
+.btn { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 20px; border-radius: 999px;
+       font: 600 15px/1 "Montserrat", sans-serif; text-decoration: none; cursor: pointer; transition: transform .15s, background .15s, border-color .15s; }
+.btn:hover { transform: translateY(-1px); }
+.btn.primario { background: var(--amber); color: var(--ink); }
+.btn.primario:hover { background: #ffc24d; }
+.btn.borde { border: 1px solid var(--line-2); color: var(--paper); background: rgba(244,241,234,.03); }
+.btn.borde:hover { border-color: var(--paper-3); }
+.btn.peq { min-height: 38px; padding: 0 16px; font-size: 14px; }
+
+/* hero */
+.hero { padding: clamp(48px, 8vw, 96px) 0 clamp(36px, 5vw, 56px); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+.etiqueta { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 13px; border-radius: 999px;
+            background: rgba(244,241,234,.06); border: 1px solid var(--line); font-size: 12.5px; font-weight: 700;
+            letter-spacing: .12em; text-transform: uppercase; }
+.etiqueta i { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 4px var(--amber-2); }
+.hero h1 { font-size: clamp(38px, 5.6vw, 66px); font-weight: 800; margin: 22px 0 22px; }
+.hero h1 em { font-style: normal; color: var(--amber); }
+.lede { font-size: clamp(17px, 1.6vw, 19px); color: var(--paper-2); max-width: 36em; }
+.acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.ahora { margin-top: 26px; font-size: 14px; color: var(--paper-3); display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.ahora a { color: var(--paper-2); text-decoration: none; border-bottom: 1px solid var(--line-2); }
+.ahora a:hover { color: var(--paper); border-color: var(--amber); }
+.retrato { position: relative; justify-self: end; width: min(460px, 100%); aspect-ratio: 4 / 5; margin: 0;
+           border-radius: 26px; overflow: hidden; border: 1px solid var(--line-2); background: var(--ink-2);
+           outline: 1px solid var(--amber-3); outline-offset: 9px; box-shadow: 0 50px 90px -40px rgba(0,0,0,.9); }
+.retrato picture, .retrato img { display: block; width: 100%; height: 100%; }
+.retrato img { object-fit: cover; object-position: 50% 30%; }
+.retrato::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+                  background: linear-gradient(180deg, rgba(11,11,12,0) 64%, rgba(11,11,12,.42) 100%); }
+
+/* cifras */
+.cifras { border-block: 1px solid var(--line); background: rgba(18,18,20,.6); }
+.cifras .wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cifra { padding: 26px 22px 24px; text-decoration: none; border-left: 1px solid var(--line); display: block; transition: background .15s; }
+.cifra:first-child { border-left: 0; padding-left: 0; }
+.cifra:hover { background: rgba(244,241,234,.03); }
+.cifra b { display: block; font-size: clamp(24px, 2.6vw, 31px); font-weight: 800; letter-spacing: -.02em; color: var(--paper); }
+.cifra b span { color: var(--amber); }
+.cifra p { font-size: 14px; line-height: 1.45; color: var(--paper-3); margin-top: 6px; }
+
+/* secciones */
+section.bloque { padding: clamp(64px, 9vw, 112px) 0 0; }
+.cabecera { max-width: 760px; margin-bottom: clamp(32px, 4vw, 48px); }
+.kicker { font-size: 12.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--amber); }
+.cabecera h2 { font-size: clamp(30px, 3.8vw, 44px); font-weight: 800; margin: 12px 0 14px; }
+.cabecera p { color: var(--paper-2); font-size: 17px; }
+
+/* casos */
+.caso { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4.5vw, 64px); align-items: center;
+        padding: clamp(36px, 5vw, 56px) 0; border-top: 1px solid var(--line); }
+.caso:first-of-type { border-top: 0; padding-top: 0; }
+.caso.al-reves .texto { order: 2; }
+.caso.ancho { grid-template-columns: 1fr; gap: 28px; }
+.caso.ancho .texto { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 12px clamp(28px, 4.5vw, 64px); align-items: start; }
+.caso.ancho .texto .tags { grid-column: 2; margin-top: 4px; }
+.caso.ancho .texto h3 { margin-bottom: 0; }
+.franja { background: #1b1830; padding: 0; }
+.franja img { width: 100%; image-rendering: auto; }
+.caso .meta { font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--paper-3); }
+.caso h3 { font-size: clamp(25px, 2.7vw, 33px); font-weight: 800; margin: 10px 0 14px; }
+.caso .texto > p { color: var(--paper-2); }
+.puntos { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 11px; }
+.puntos li { position: relative; padding-left: 22px; font-size: 15.5px; line-height: 1.55; color: var(--paper-2); }
+.puntos li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 2px; background: var(--amber); }
+.puntos li b { color: var(--paper); font-weight: 650; }
+.puntos li.futuro { color: var(--paper-3); }
+.puntos li.futuro::before { background: transparent; border: 1.5px solid var(--amber); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.tags span { font-size: 12.5px; font-weight: 600; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--paper-2); }
+.enlace { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; font-weight: 700; color: var(--amber); text-decoration: none; }
+.enlace:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.visual { position: relative; border-radius: var(--r); overflow: hidden; background: var(--ink-2); border: 1px solid var(--line); }
+.visual.imagen img { width: 100%; height: auto; }
+.visual.cuadro { aspect-ratio: 1 / 1; }
+.visual.cuadro img { width: 100%; height: 100%; object-fit: cover; }
+.pie { position: absolute; left: 14px; bottom: 14px; font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 999px;
+       background: rgba(11,11,12,.78); border: 1px solid var(--line); color: var(--paper-2); }
+
+/* esquema de flujo (revisor) */
+.esquema { padding: clamp(20px, 3vw, 32px); display: grid; gap: 10px; }
+.paso { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: start; padding: 16px 18px; border-radius: 14px;
+        background: var(--ink-3); border: 1px solid var(--line); }
+.paso .n { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 14px;
+           background: var(--amber-2); color: var(--amber); }
+.paso b { display: block; font-size: 15.5px; }
+.paso span { display: block; font-size: 13.5px; color: var(--paper-3); line-height: 1.45; margin-top: 2px; }
+.paso.ia { border-color: var(--amber-3); }
+.paso.decide { background: transparent; border-style: dashed; }
+.flecha { justify-self: center; width: 2px; height: 14px; background: linear-gradient(var(--line-2), var(--amber)); }
+
+/* entrada → salida (multimodal) */
+.es { padding: clamp(20px, 3vw, 32px); display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center; }
+.col h4 { margin: 0 0 10px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--paper-3); }
+.col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.col li { padding: 11px 14px; border-radius: 12px; background: var(--ink-3); border: 1px solid var(--line); font-size: 14.5px; font-weight: 600; }
+.col li small { display: block; font-weight: 500; font-size: 12.5px; color: var(--paper-3); }
+.col.sale li { border-color: var(--amber-3); }
+.motor { display: grid; place-items: center; text-align: center; gap: 6px; padding: 18px 14px; border-radius: 16px;
+         background: var(--amber); color: var(--ink); min-width: 118px; position: relative; margin: 0 12px; }
+.motor::before, .motor::after { content: "→"; position: absolute; top: 50%; transform: translateY(-50%); color: var(--amber);
+         font-size: 18px; font-weight: 800; }
+.motor::before { left: -22px; } .motor::after { right: -22px; }
+.motor b { font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+.motor span { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+
+/* móviles (OpoLab) */
+.moviles { padding: clamp(24px, 4vw, 40px) clamp(12px, 2vw, 24px) 0; display: flex; justify-content: center; align-items: flex-end;
+           background: radial-gradient(ellipse at 50% 100%, rgba(255,178,26,.18), transparent 65%), var(--ink-2); }
+.movil { width: 31%; border-radius: 22px; overflow: hidden; border: 5px solid #000; background: #000;
+         box-shadow: 0 30px 60px -20px rgba(0,0,0,.9), 0 0 0 1px rgba(244,241,234,.15); margin-bottom: -18%; }
+.movil:nth-child(2) { width: 34%; margin: 0 -2.5%; z-index: 2; margin-bottom: -10%; }
+.movil img { width: 100%; }
+
+/* más proyectos */
+.lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 4vw, 56px); }
+.item { padding: 20px 0 22px; border-top: 1px solid var(--line); }
+.item h4 { margin: 0 0 6px; font-size: 17.5px; font-weight: 700; letter-spacing: -.01em; }
+.item p { font-size: 15px; color: var(--paper-2); line-height: 1.55; }
+.item .chica { display: inline-block; margin-left: 8px; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+               color: var(--amber); vertical-align: 2px; }
+
+/* método */
+.metodo { list-style: none; margin: 0; padding: 0; counter-reset: m; }
+.metodo li { counter-increment: m; display: grid; grid-template-columns: 90px minmax(0, 1fr) minmax(0, 1.25fr); gap: 24px; align-items: baseline;
+             padding: 26px 0; border-top: 1px solid var(--line); }
+.metodo li::before { content: counter(m, decimal-leading-zero); font-size: 15px; font-weight: 800; color: var(--amber); letter-spacing: .06em; }
+.metodo h3 { font-size: clamp(19px, 2vw, 23px); font-weight: 750; }
+.metodo p { color: var(--paper-2); font-size: 15.5px; }
+
+/* habilidades */
+.dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); }
+.dos h3 { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--paper-3); margin-bottom: 18px; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chips span { padding: 9px 15px; border-radius: 12px; background: var(--ink-3); border: 1px solid var(--line); font-size: 15px; font-weight: 600; }
+.herr { display: grid; gap: 16px; margin: 0; }
+.herr div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.herr dt { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--amber); padding-top: 2px; }
+.herr dd { margin: 0; color: var(--paper-2); font-size: 15.5px; }
+.compet { margin-top: 30px; }
+
+/* trayectoria */
+.linea { list-style: none; margin: 0; padding: 0; position: relative; }
+.linea::before { content: ""; position: absolute; left: 172px; top: 8px; bottom: 8px; width: 1px; background: var(--line-2); }
+.linea li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 44px; padding: 0 0 34px; position: relative; }
+.linea li::after { content: ""; position: absolute; left: 167px; top: 7px; width: 11px; height: 11px; border-radius: 50%;
+                   background: var(--ink); border: 2px solid var(--amber); }
+.linea li:first-child::after { background: var(--amber); box-shadow: 0 0 0 5px var(--amber-2); }
+.linea .cuando { font-size: 14px; font-weight: 700; color: var(--paper-3); text-align: right; padding-top: 1px; }
+.linea h3 { font-size: 19px; font-weight: 750; }
+.linea .donde { font-size: 14.5px; color: var(--amber); font-weight: 600; margin: 3px 0 8px; }
+.linea p { color: var(--paper-2); font-size: 15.5px; max-width: 46em; }
+
+/* contacto */
+.contacto { margin: clamp(72px, 10vw, 120px) 0 0; padding: clamp(40px, 6vw, 72px); border-radius: 28px; border: 1px solid var(--line);
+            background: radial-gradient(ellipse 70% 90% at 100% 0%, rgba(255,178,26,.16), transparent 60%), var(--ink-2); }
+.contacto h2 { font-size: clamp(30px, 4.2vw, 50px); font-weight: 800; max-width: 15em; }
+.contacto p { color: var(--paper-2); margin-top: 14px; font-size: 17px; }
+.contacto .acciones { margin-top: 28px; }
+footer { padding: 40px 0 48px; color: var(--paper-3); font-size: 13.5px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
+
+/* aparición suave (solo con JS y sin «reducir movimiento») */
+html.js .rv { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+html.js .rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  html.js .rv { opacity: 1; transform: none; transition: none; }
+  .btn { transition: none; }
+}
+
+/* responsive */
+@media (max-width: 980px) {
+  .nav ul { display: none; }
+  .hero .wrap { grid-template-columns: 1fr; }
+  .retrato { order: -1; justify-self: stretch; width: 100%; aspect-ratio: 4 / 3; outline-offset: 6px; border-radius: 20px; }
+  .cifras .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cifra:nth-child(3) { border-left: 0; padding-left: 0; }
+  .cifra:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .caso, .dos { grid-template-columns: 1fr; }
+  .caso.al-reves .texto { order: 0; }
+  .caso.ancho .texto { grid-template-columns: 1fr; }
+  .caso.ancho .texto .tags { grid-column: 1; }
+  .metodo li { grid-template-columns: 54px minmax(0, 1fr); }
+  .metodo li p { grid-column: 2; }
+}
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .cifras .wrap { grid-template-columns: 1fr; }
+  .cifra, .cifra:nth-child(3) { border-left: 0; padding-left: 0; padding-right: 0; }
+  .cifra + .cifra { border-top: 1px solid var(--line); }
+  .lista { grid-template-columns: 1fr; }
+  .franja img { height: 150px; object-fit: cover; object-position: 18% 50%; }
+  .es { grid-template-columns: 1fr; }
+  .motor { grid-auto-flow: column; justify-content: center; gap: 12px; margin: 12px 0; }
+  .motor::before, .motor::after { content: "↓"; left: 50%; right: auto; top: auto; transform: translateX(-50%); }
+  .motor::before { top: -24px; } .motor::after { bottom: -24px; }
+  .herr div { grid-template-columns: 1fr; gap: 4px; }
+  .linea::before { left: 5px; }
+  .linea li { grid-template-columns: 1fr; gap: 4px; padding-left: 30px; }
+  .linea li::after { left: 0; }
+  .linea .cuando { text-align: left; }
+  .acciones .btn { flex: 1 1 auto; justify-content: center; }
+  .nav .btn.peq .largo { display: none; }
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js")</script>
+<div class="fondo" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="marca" href="#inicio"><i></i>Petre Nicușor</a>
+    <nav aria-label="Secciones">
+      <ul>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#metodo">Cómo trabajo</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#trayectoria">Trayectoria</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="btn borde peq" href="cv.pdf" download="CV-Petre-Nicusor-IA.pdf"><span>CV<span class="largo"> en PDF</span></span></a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="etiqueta"><i></i>Especialista en IA aplicada</span>
+        <h1>Construyo agentes y herramientas de IA <em>que se usan cada día.</em></h1>
+        <p class="lede">Diseño sistemas con LLMs y los llevo hasta producción: agentes con herramientas y memoria, revisión
+          de documentos, automatizaciones y apps completas. La IA lee y redacta, las decisiones viven en código que se
+          puede probar y todo se mide antes de soltarlo.</p>
+        <div class="acciones">
+          <a class="btn primario" href="#proyectos">Ver proyectos</a>
+          <a class="btn borde" href="cv.pdf" download="CV-Petre-Nicusor-IA.pdf">Descargar CV</a>
+        </div>
+        <p class="ahora"><span>Ahora: especialista en IA en RE/MAX Vetusta, Oviedo</span>
+          <a href="https://www.linkedin.com/in/petre-nicusor" rel="noopener" target="_blank">LinkedIn</a>
+          <a href="https://github.com/criistii7" rel="noopener" target="_blank">GitHub</a></p>
+      </div>
+      <figure class="retrato">
+        <picture>
+          <source media="(max-width: 980px)" srcset="img/cristi-portatil-ancha.webp" width="1200" height="900">
+          <img src="img/cristi-portatil.webp" width="960" height="1200" fetchpriority="high"
+               alt="Petre Nicușor trabajando con su portátil en una oficina luminosa">
+        </picture>
+      </figure>
+    </div>
+  </section>
+
+  <div class="cifras" aria-label="Resultados medidos">
+    <div class="wrap">
+      <a class="cifra" href="#revisor"><b>82 <span>%</span></b><p>de acuerdo con una revisora experta, campo a campo, en 268 campos</p></a>
+      <a class="cifra" href="#mas"><b>34 <span>→</span> 4 %</b><p>respuestas con errores graves de un asistente legal, tras evaluarlo con pruebas propias</p></a>
+      <a class="cifra" href="#multimodal"><b>91 s <span>·</span> 0,35 €</b><p>de una carpeta de documentos y fotos a un expediente listo</p></a>
+      <a class="cifra" href="#hermes"><b>964 <span>/</span> 1.000</b><p>ejecuciones de mi agente que terminan sin gastar un token</p></a>
+    </div>
+  </div>
+
+  <section class="bloque" id="proyectos">
+    <div class="wrap">
+      <div class="cabecera rv">
+        <span class="kicker">Proyectos</span>
+        <h2>Lo que he construido</h2>
+        <p>Una selección. Los del trabajo van sin nombres ni datos de nadie; los míos, con enlace.</p>
+      </div>
+
+      <article class="caso rv" id="hermes">
+        <div class="texto">
+          <span class="meta">Agente autónomo · 2026</span>
+          <h3>Hermes, mi agente de IA personal</h3>
+          <p>Vive en mi Mac y trabaja 24/7 con Claude Opus como cerebro. Lee mi WhatsApp y me deja borradores de
+            respuesta, programa tareas, monta vídeos y me ayuda a construir casi todo lo que ves en esta página.</p>
+          <ul class="puntos">
+            <li><b>Memoria persistente y skills:</b> cuando aprende un procedimiento, lo deja escrito para la próxima vez.</li>
+            <li><b>Monitores que no gastan:</b> un script mira si hay algo nuevo y solo entonces despierta al modelo. De las
+              últimas 1.000 ejecuciones, 964 terminaron en 0,15 s sin gastar un token.</li>
+            <li><b>Una persona decide:</b> nada sale hacia fuera sin mi OK.</li>
+          </ul>
+          <div class="tags"><span>Claude Opus</span><span>Herramientas y MCP</span><span>Tareas programadas</span><span>WhatsApp</span><span>Memoria</span></div>
+        </div>
+        <figure class="visual imagen" style="margin:0">
+          <img src="img/hermes-diagrama.webp" width="1080" height="1350" loading="lazy"
+               alt="Diagrama de cómo está montado Hermes: canales de entrada, bucle agéntico con herramientas, memoria, skills, monitores programados y la persona en el bucle">
+        </figure>
+      </article>
+
+      <article class="caso al-reves rv" id="gideon">
+        <div class="texto">
+          <span class="meta">Voz · 2026</span>
+          <h3>Gideon, una asistente de voz sobre el agente</h3>
+          <p>Le digo «hola Gideon» y me escucha sin tocar el teclado. Contesta en castellano, con voz natural, y lo que le
+            pido lo hace con las mismas herramientas y la misma memoria que Hermes. El nombre viene de la IA de The Flash.</p>
+          <ul class="puntos">
+            <li><b>Palabra de activación propia en castellano:</b> reconoce 27 de 30 voces y no salta con 40 frases normales.
+              Los detectores entrenados en inglés se quedaban en 0-1 de 10.</li>
+            <li><b>«Apágate»</b> la duerme en 0,35 s, sin pasar por el modelo.</li>
+            <li><b>Cabeza holográfica</b> que sigue con la mirada a quien tiene delante.</li>
+            <li class="futuro">Lo siguiente: llevarla al móvil.</li>
+          </ul>
+          <div class="tags"><span>IA de voz</span><span>Tiempo real</span><span>Claude</span><span>macOS</span></div>
+        </div>
+        <figure class="visual cuadro" style="margin:0">
+          <img src="img/gideon.webp" width="820" height="820" loading="lazy" alt="Cabeza holográfica azul de Gideon">
+          <figcaption class="pie">Gideon, en el escritorio del Mac</figcaption>
+        </figure>
+      </article>
+
+      <article class="caso rv" id="revisor">
+        <div class="texto">
+          <span class="meta">Documentos · 2026</span>
+          <h3>Revisor de documentos con LLMs</h3>
+          <p>Lee expedientes completos en PDF (escrituras, registros, certificados) y devuelve un informe de incidencias con
+            semáforo, citando documento y página. A mano, cada revisión llevaba unos 19 minutos.</p>
+          <ul class="puntos">
+            <li><b>Medido contra la revisora experta:</b> 82 % de acuerdo en 268 campos de 26 expedientes.</li>
+            <li><b>Solo autocompleta lo que pasa del 85 % de fiabilidad.</b> Una celda vacía se ve; una equivocada se firma.</li>
+            <li><b>Personas cotejadas por NIF, nunca por nombre:</b> en un expediente, padre e hijo se llamaban igual.</li>
+          </ul>
+          <div class="tags"><span>Claude API</span><span>Salidas estructuradas</span><span>Python</span><span>Evaluación</span></div>
+        </div>
+        <div class="visual">
+          <div class="esquema" role="img" aria-label="Flujo: PDFs del expediente, extracción con el modelo, motor de reglas en código, informe con citas y decisión de la persona">
+            <div class="paso"><span class="n">1</span><div><b>PDFs del expediente</b><span>Escrituras, registros, certificados, catastro</span></div></div>
+            <i class="flecha"></i>
+            <div class="paso ia"><span class="n">2</span><div><b>El modelo extrae</b><span>Datos estructurados con su página de origen. No opina.</span></div></div>
+            <i class="flecha"></i>
+            <div class="paso"><span class="n">3</span><div><b>Un motor de reglas decide</b><span>Código que se puede leer, discutir y probar</span></div></div>
+            <i class="flecha"></i>
+            <div class="paso"><span class="n">4</span><div><b>Informe con semáforo</b><span>Cada incidencia cita su documento y su página</span></div></div>
+            <i class="flecha"></i>
+            <div class="paso decide"><span class="n">✓</span><div><b>La revisora da el visto bueno</b><span>La IA prepara; la persona decide</span></div></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="caso al-reves rv" id="multimodal">
+        <div class="texto">
+          <span class="meta">Multimodal · prototipo, noviembre de 2026</span>
+          <h3>De una carpeta a un expediente listo, en 91 segundos</h3>
+          <p>Entran 4 PDFs, 14 fotos y un mensaje de WhatsApp. Salen la revisión documental, un anuncio comprobado, un vídeo
+            vertical, las tareas repartidas y el mensaje de vuelta. Todo como propuesta: una persona da el visto bueno.</p>
+          <ul class="puntos">
+            <li><b>Detectó los 7 errores plantados</b>, igual en 3 ejecuciones seguidas. Y vio lo que nadie había puesto: un
+              plano rotulado en otro idioma y estancias sin fotos.</li>
+            <li><b>Lo que ningún documento acredita no entra en el anuncio</b>, aunque lo diga el mensaje.</li>
+            <li><b>0,35 € por caso,</b> con el presupuesto calculado antes de gastar y un tope de 1 € por ejecución.</li>
+          </ul>
+          <div class="tags"><span>Multimodal</span><span>Visión</span><span>HyperFrames</span><span>Control de costes</span></div>
+        </div>
+        <div class="visual">
+          <div class="es" role="img" aria-label="Entran 4 PDFs, 14 fotos y un WhatsApp; en 91 segundos y por 0,35 euros salen revisión, anuncio, vídeo vertical, tareas y mensaje">
+            <div class="col"><h4>Entra</h4><ul>
+              <li>4 PDFs<small>documentación</small></li><li>14 fotos<small>sin ordenar</small></li><li>1 WhatsApp<small>lo que cuenta la persona</small></li></ul></div>
+            <div class="motor"><b>91 s</b><span>0,35 €</span></div>
+            <div class="col sale"><h4>Sale</h4><ul>
+              <li>Revisión</li><li>Anuncio comprobado</li><li>Vídeo vertical</li><li>Tareas y mensaje</li></ul></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="caso rv" id="opolab">
+        <div class="texto">
+          <span class="meta">Producto propio · beta pública desde octubre de 2026</span>
+          <h3>OpoLab: tests de oposiciones desde tu propio temario</h3>
+          <p>Subes el temario en PDF y la IA prepara tests de ese temario. Cada pregunta trae la página y la cita literal de
+            donde sale, así que se puede comprobar. Tiene repaso espaciado, simulacros con nota tipo examen y un panel con el
+            gasto de IA por día.</p>
+          <ul class="puntos">
+            <li><b>El PDF se lee en el navegador:</b> al servidor solo llega el texto.</li>
+            <li><b>Las preguntas se generan en segundo plano</b> con salida estructurada.</li>
+            <li><b>Planes y códigos de acceso,</b> con el modelo y los límites ajustables sin desplegar.</li>
+          </ul>
+          <div class="tags"><span>Claude API</span><span>Netlify Functions</span><span>pdf.js</span><span>Producto</span></div>
+          <a class="enlace" href="https://opolab-es.netlify.app" rel="noopener" target="_blank">Probar OpoLab →</a>
+        </div>
+        <div class="visual moviles">
+          <div class="movil"><img src="img/opolab-inicio.webp" width="600" height="1304" loading="lazy" alt="OpoLab: pantalla de inicio con el repaso de hoy"></div>
+          <div class="movil"><img src="img/opolab-pregunta.webp" width="600" height="1304" loading="lazy" alt="OpoLab: una pregunta de test con cuatro opciones"></div>
+          <div class="movil"><img src="img/opolab-pagina.webp" width="600" height="1304" loading="lazy" alt="OpoLab: la página del temario con la cita subrayada"></div>
+        </div>
+      </article>
+
+      <article class="caso ancho rv" id="ciudad">
+        <figure class="visual franja" style="margin:0">
+          <img src="img/ciudad-atico.webp" width="1050" height="186" loading="lazy"
+               alt="El ático del edificio en pixel art: Hermes buscando en archivos y Claude Code esperando un mensaje">
+        </figure>
+        <div class="texto">
+          <div><span class="meta">Observabilidad · 2026</span>
+          <h3>Ciudad de Claude: mis agentes, en pixel art</h3></div>
+          <p>Un edificio donde cada planta es un departamento y cada despacho una especialidad. Un despacho solo se
+            enciende cuando Hermes o Claude Code trabajan de verdad en lo suyo, y desde la propia ciudad le escribes a
+            Hermes. Es mi forma de ver de un vistazo qué está haciendo la IA en cada momento.</p>
+          <div class="tags"><span>Node.js</span><span>Tiempo real</span><span>Pixel art</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="bloque" id="mas">
+    <div class="wrap">
+      <div class="cabecera rv">
+        <span class="kicker">Y además</span>
+        <h2>Más cosas que he construido</h2>
+      </div>
+      <div class="lista rv">
+        <div class="item"><h4>Plataforma para un área legal</h4><p>Expedientes, avisos y panel de dirección, con un asistente de IA que sigue los criterios del equipo. Con pruebas propias, las respuestas con errores graves bajaron del 34 % al 4 %.</p></div>
+        <div class="item"><h4>Generador de contratos</h4><p>Del formulario a un Word maquetado con sus cláusulas condicionales. La IA extrae los datos y el texto lo pone la plantilla. En uso desde agosto de 2026.</p></div>
+        <div class="item"><h4>Notas de reunión → tareas<span class="chica">Prototipo</span></h4><p>Las notas de cada reunión se convierten en tareas asignadas, con la privacidad aplicada en la propia base de datos y 177 pruebas automáticas.</p></div>
+        <div class="item"><h4>App para un equipo comercial</h4><p>PWA con planes de negocio, onboarding de 30 días, agenda y avisos diarios por correo, con permisos por rol en la base de datos. En piloto desde septiembre de 2026.</p></div>
+        <div class="item"><h4>Kit multiagente para Claude Code</h4><p>Varios agentes trabajando en paralelo para un desarrollador, con un candado de permisos y un freno empaquetados como plugin. 289 casos de prueba, 0 fallos.</p></div>
+        <div class="item"><h4>Minority<span class="chica">Experimento</span></h4><p>App nativa de macOS para manejar el ordenador con gestos de las manos, con la visión en el propio chip. Tras calibrar con una grabación real, los gestos falsos bajaron de 6 a 0.</p></div>
+        <div class="item"><h4>Visión por computador con YOLO</h4><p>Para un escape room: detecta objetos, zonas y pistas, y responde por voz.</p></div>
+        <div class="item"><h4>Presupuestos y reservas con IA</h4><p>Una IA que lee correos con fotos y medidas y prepara el presupuesto, y agentes conversacionales para reservas.</p></div>
+        <div class="item"><h4>Implantación de IA en una empresa</h4><p>Puesta en marcha de ChatGPT Business y Claude: asistentes internos, base de conocimiento, normas de uso y formación del equipo.</p></div>
+        <div class="item"><h4>Vídeo generado con código</h4><p>Reels y vídeos explicativos montados desde HTML con HyperFrames y ffmpeg, incluido el montaje automático de mis propios vídeos.</p></div>
+        <div class="item"><h4>Avizor<span class="chica">Cofundador</span></h4><p>Iniciativa de 5 personas que lleva IA a empresas: visión por computador para retail, planta y aforo, y auditoría de seguridad asistida por IA.</p></div>
+        <div class="item"><h4>CRMs a medida</h4><p>Para micropymes que todavía llevan a sus clientes en Excel: pipeline visual de leads, ligero y rápido de desplegar.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" id="metodo">
+    <div class="wrap">
+      <div class="cabecera rv">
+        <span class="kicker">Método</span>
+        <h2>Cómo trabajo</h2>
+        <p>Lo que repito en todos los proyectos, porque es lo que hace que la IA aguante el trabajo de verdad.</p>
+      </div>
+      <ol class="metodo rv">
+        <li><h3>La IA lee y redacta; el criterio vive en código</h3><p>En el revisor, el modelo nunca da el veredicto: extrae los datos y decide un motor de reglas que cualquiera puede leer y discutir.</p></li>
+        <li><h3>Mido antes de soltar</h3><p>Sets de prueba, comparación campo a campo con la persona experta y umbrales: si un dato no llega al 85 % de fiabilidad, se queda en blanco.</p></li>
+        <li><h3>Una persona decide</h3><p>Los borradores salen solo con un OK. Nada se publica ni se envía solo.</p></li>
+        <li><h3>El coste, a la vista</h3><p>Presupuesto antes de cada ejecución, topes por ejecución y monitores que no gastan tokens si no hay nada nuevo.</p></li>
+        <li><h3>Privacidad por defecto</h3><p>Permisos en la propia base de datos, datos inventados en las pruebas y escaneo de secretos antes de subir código.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="bloque" id="habilidades">
+    <div class="wrap">
+      <div class="cabecera rv">
+        <span class="kicker">Habilidades</span>
+        <h2>Qué sé hacer y con qué</h2>
+      </div>
+      <div class="dos rv">
+        <div>
+          <h3>Habilidades</h3>
+          <div class="chips">
+            <span>Agentes de IA y MCP</span><span>LLMs e IA generativa</span><span>Prompt engineering</span><span>Salidas estructuradas</span>
+            <span>Evaluación de modelos</span><span>Extracción de datos de documentos</span><span>Automatización de procesos</span>
+            <span>Integraciones por API</span><span>Visión por computador</span><span>IA de voz</span><span>Control de costes de IA</span>
+            <span>Privacidad y seguridad</span>
+          </div>
+          <div class="compet">
+            <h3>Competencias</h3>
+            <ul class="puntos">
+              <li>Explico lo técnico en llano a quien no es técnico.</li>
+              <li>Entiendo el proceso antes de construir nada.</li>
+              <li>Aprendo rápido y lo llevo a producción.</li>
+              <li>Formo a equipos en el uso de la IA.</li>
+              <li>Mantengo la calma con presión e imprevistos.</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <h3>Herramientas</h3>
+          <dl class="herr">
+            <div><dt>IA</dt><dd>Claude (API y Claude Code), OpenAI, ChatGPT Business, Hermes Agent, YOLO</dd></div>
+            <div><dt>Código</dt><dd>Python, TypeScript, JavaScript, React, Node.js, Swift, Apps Script, HyperFrames</dd></div>
+            <div><dt>Datos y nube</dt><dd>Supabase (PostgreSQL, RLS), Cloudflare (Pages, Workers, D1), Netlify, Git y GitHub</dd></div>
+            <div><dt>Integraciones</dt><dd>Monday.com (GraphQL), Google Workspace, WhatsApp Cloud API, LinkedIn API, firma electrónica</dd></div>
+            <div><dt>Sistemas y seguridad</dt><dd>Linux, Windows Server, Active Directory, Kali, Burp Suite, Metasploit</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" id="trayectoria">
+    <div class="wrap">
+      <div class="cabecera rv">
+        <span class="kicker">Trayectoria</span>
+        <h2>De sistemas y ciberseguridad a la IA aplicada</h2>
+      </div>
+      <ol class="linea rv">
+        <li><span class="cuando">ago. 2026 – hoy</span><div><h3>Especialista en IA</h3><p class="donde">RE/MAX Vetusta · Oviedo</p>
+          <p>Detecto los procesos que la IA puede hacer mejor, construyo la herramienta y la pongo en uso. Desde octubre, también
+            responsable de sistemas del área legal, dentro del rediseño de procesos que la empresa hace con una consultora externa.</p></div></li>
+        <li><span class="cuando">mar. – jun. 2026</span><div><h3>Técnico de soporte e IA (prácticas)</h3><p class="donde">Sección 9 Consultoría · Cantabria</p>
+          <p>Soporte técnico, y además la app de fichaje y tareas que el equipo sigue usando a diario, visión por computador
+            con YOLO y agentes de reservas.</p></div></li>
+        <li><span class="cuando">2024 – 2026</span><div><h3>CFGM Sistemas Microinformáticos y Redes y Máster en Ciberseguridad</h3><p class="donde">thePower · Universidad de Murcia</p>
+          <p>Hacking ético y análisis de vulnerabilidades con Kali, Burp Suite y Metasploit. Certificaciones Microsoft Azure y
+            AWS Essentials, y UX/UI con Figma.</p></div></li>
+        <li><span class="cuando">2019 – 2026</span><div><h3>Hostelería, producción, limpieza industrial y comercio</h3><p class="donde">Cantabria</p>
+          <p>Turnos, presión y trato directo con clientes. De ahí viene buena parte de cómo trabajo.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap" id="contacto">
+    <div class="contacto rv">
+      <span class="kicker">Contacto</span>
+      <h2 style="margin-top:12px">¿Tienes un proceso que la IA podría hacer mejor?</h2>
+      <p>Cuéntamelo y lo vemos. Estoy en Oviedo (Asturias) y puedo desplazarme.</p>
+      <div class="acciones">
+        <a class="btn primario" href="mailto:petrenicusor23@gmail.com">petrenicusor23@gmail.com</a>
+        <a class="btn borde" href="https://www.linkedin.com/in/petre-nicusor" rel="noopener" target="_blank">LinkedIn</a>
+        <a class="btn borde" href="cv.pdf" download="CV-Petre-Nicusor-IA.pdf">Descargar CV</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Petre Nicușor</span>
+    <span>Esta web la he montado con Hermes, mi agente de IA.</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const els = document.querySelectorAll(".rv");
+  if (!("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("in")); return; }
+  const io = new IntersectionObserver((entradas) => {
+    for (const e of entradas) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  els.forEach(e => io.observe(e));
+})();
+</script>
+</body>
+</html>
