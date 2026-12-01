@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://criistii7.github.io/sitemap.xml
